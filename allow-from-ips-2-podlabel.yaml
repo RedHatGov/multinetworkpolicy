@@ -1,0 +1,22 @@
+---
+apiVersion: k8s.cni.cncf.io/v1beta1
+kind: MultiNetworkPolicy
+metadata:
+  annotations:
+    k8s.v1.cni.cncf.io/policy-for: ${NAMESPACE_NAME}/vlanXXX-${NAMESPACE_NAME}
+  name: allow-from-ips-2-podlabel
+  namespace: ${NAMESPACE_NAME}
+spec:
+  ingress:
+    - from:
+        # List all IP addresses to allow traffic from
+        - ipBlock:
+            cidr: X.X.X.X/32
+        - ipBlock:
+            cidr: Y.Y.Y.Y/32
+  # podSelector with matchLabels here includes only pods in this namespace that match the label with this key/value pair
+  podSelector:
+    matchLabels:
+      ${key}: ${value}
+  policyTypes:
+    - Ingress

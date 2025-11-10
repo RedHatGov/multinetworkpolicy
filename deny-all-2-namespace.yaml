@@ -1,0 +1,12 @@
+---
+apiVersion: k8s.cni.cncf.io/v1beta1
+kind: MultiNetworkPolicy
+metadata:
+  annotations:
+    k8s.v1.cni.cncf.io/policy-for: ${NAMESPACE_NAME}/vlanXXX-${NAMESPACE_NAME}
+  name: deny-all-2-${NAMESPACE_NAME}
+  namespace: ${NAMESPACE_NAME}
+spec:
+  podSelector: {}
+  policyTypes:
+    - Ingress
